@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BranchChat — Branching AI Canvas for iPad</title>
+  <meta name="description" content="BranchChat is a local-first branching AI conversation canvas for iPad with Knowledge Graph, Apple Pencil notes, offline KaTeX formulas, and Bring-Your-Own-Key support." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Cdefs%3E%3ClinearGradient id='b' gradientUnits='userSpaceOnUse' x1='412' y1='0' x2='612' y2='1024'%3E%3Cstop stop-color='%2324A8FF'/%3E%3Cstop offset='.52' stop-color='%23087CFF'/%3E%3Cstop offset='1' stop-color='%23034DE2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1024' height='1024' rx='224' fill='url(%23b)'/%3E%3Cpath fill='%23FFF' d='M512 217c208.458 0 333 104.159 333 278.5S720.458 774 512 774c-12 0-22 0-34-1-24-2-33-1-55 14-44 30-96 56-146 62-33 3.96-53-17.159-29-41.159l234.045-234.046C495.36 560.48 513.419 553 532.25 553h81.483c17.121 32.18 57.087 44.388 89.267 27.267 32.18-17.121 44.388-57.087 27.267-89.267-17.121-32.18-57.087-44.388-89.267-27.267-11.6 6.172-21.095 15.666-27.267 27.267H539c-9.941 0-18-8.059-18-18v-43.733c32.18-17.121 44.388-57.087 27.267-89.267-17.121-32.18-57.087-44.388-89.267-27.267-32.18 17.121-44.388 57.087-27.267 89.267 6.172 11.6 15.666 21.095 27.267 27.267v50.483c0 18.83-7.48 36.89-20.795 50.205L279.08 689.08c-9 9-19 9-28 1-53-47.11-72-111.58-72-194.58C179 321.159 303.542 217 512 217Z'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #526072;
+      --border: rgba(15, 23, 42, 0.09);
+      --accent: #087cff;
+      --accent-soft: rgba(8, 124, 255, 0.10);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b101b;
+        --card: #121a2a;
+        --text: #eef3fb;
+        --muted: #98a6bd;
+        --border: rgba(226, 232, 240, 0.12);
+        --accent: #3da0ff;
+        --accent-soft: rgba(61, 160, 255, 0.16);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; margin-bottom: 40px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+    .brand svg { width: 40px; height: 40px; border-radius: 10px; box-shadow: 0 4px 12px rgba(3,77,226,0.22); }
+    .brand span { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
+    nav { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
+    nav a:hover { color: var(--accent); }
+    .lang-btn {
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      border-radius: 999px; padding: 6px 12px; font-size: 13px; cursor: pointer; font-weight: 500;
+    }
+    .hero {
+      background: var(--card); border: 1px solid var(--border); border-radius: 24px;
+      padding: 40px 32px; text-align: center; margin-bottom: 24px;
+    }
+    .hero svg { width: 88px; height: 88px; border-radius: 22px; box-shadow: 0 10px 28px rgba(3,77,226,0.26); margin-bottom: 18px; }
+    h1 { margin: 0 0 12px; font-size: clamp(28px, 4vw, 38px); letter-spacing: -0.03em; line-height: 1.2; }
+    .subtitle { max-width: 600px; margin: 0 auto 24px; color: var(--muted); font-size: 16px; }
+    .pill-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .pill {
+      font-size: 13px; color: var(--accent); background: var(--accent-soft);
+      padding: 5px 12px; border-radius: 999px; font-weight: 600;
+    }
+    .actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 11px 20px; border-radius: 12px; text-decoration: none;
+      font-size: 14px; font-weight: 600; border: 1px solid var(--border);
+      background: var(--card); color: var(--text);
+    }
+    .btn.primary { background: var(--accent); color: #fff; border-color: transparent; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 28px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px;
+    }
+    .card h2 { margin: 0 0 8px; font-size: 17px; }
+    .card p { margin: 0; font-size: 14px; color: var(--muted); }
+    footer { text-align: center; font-size: 13px; color: var(--muted); padding-top: 12px; }
+    footer a { color: var(--accent); text-decoration: none; }
+    [data-lang="zh"] .en, [data-lang="en"] .zh { display: none; }
+  </style>
+</head>
+<body data-lang="en">
+  <div class="wrap">
+    <header>
+      <a class="brand" href="index.html">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" aria-hidden="true">
+          <defs>
+            <linearGradient id="blue1" gradientUnits="userSpaceOnUse" x1="412" y1="0" x2="612" y2="1024">
+              <stop stop-color="#24A8FF"/><stop offset=".52" stop-color="#087CFF"/><stop offset="1" stop-color="#034DE2"/>
+            </linearGradient>
+          </defs>
+          <rect width="1024" height="1024" fill="url(#blue1)"/>
+          <path fill="#FFFFFF" d="M512 217C720.458 217 845 321.159 845 495.5C845 669.841 720.458 774 512 774C500 774 490 774 478 773C454 771 445 772 423 787C379 817 327 843 277 849C244 852.96 224 831.841 248 807.841L482.045 573.795C495.36 560.48 513.419 553 532.25 553L613.733 553C630.854 585.18 670.82 597.388 703 580.267C735.18 563.146 747.388 523.18 730.267 491C713.146 458.82 673.18 446.613 641 463.733C629.4 469.905 619.905 479.399 613.733 491L539 491C529.059 491 521 482.941 521 473L521 429.267C553.18 412.146 565.388 372.18 548.267 340C531.146 307.82 491.18 295.613 459 312.733C426.82 329.854 414.613 369.82 431.733 402C437.905 413.601 447.399 423.095 459 429.267L459 479.75C459 498.581 451.52 516.64 438.205 529.955L279.08 689.08C270.08 698.08 260.08 698.08 251.08 690.08C198.08 642.97 179 578.5 179 495.5C179 321.159 303.542 217 512 217Z"/>
+        </svg>
+        <span>BranchChat</span>
+      </a>
+      <nav>
+        <a href="privacy.html"><span class="en">Privacy Policy</span><span class="zh">隐私政策</span></a>
+        <a href="support.html"><span class="en">Support</span><span class="zh">技术支持</span></a>
+        <button class="lang-btn" id="langToggle" type="button">中文 / EN</button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" aria-hidden="true">
+        <defs>
+          <linearGradient id="blue2" gradientUnits="userSpaceOnUse" x1="412" y1="0" x2="612" y2="1024">
+            <stop stop-color="#24A8FF"/><stop offset=".52" stop-color="#087CFF"/><stop offset="1" stop-color="#034DE2"/>
+          </linearGradient>
+        </defs>
+        <rect width="1024" height="1024" fill="url(#blue2)"/>
+        <path fill="#FFFFFF" d="M512 217C720.458 217 845 321.159 845 495.5C845 669.841 720.458 774 512 774C500 774 490 774 478 773C454 771 445 772 423 787C379 817 327 843 277 849C244 852.96 224 831.841 248 807.841L482.045 573.795C495.36 560.48 513.419 553 532.25 553L613.733 553C630.854 585.18 670.82 597.388 703 580.267C735.18 563.146 747.388 523.18 730.267 491C713.146 458.82 673.18 446.613 641 463.733C629.4 469.905 619.905 479.399 613.733 491L539 491C529.059 491 521 482.941 521 473L521 429.267C553.18 412.146 565.388 372.18 548.267 340C531.146 307.82 491.18 295.613 459 312.733C426.82 329.854 414.613 369.82 431.733 402C437.905 413.601 447.399 423.095 459 429.267L459 479.75C459 498.581 451.52 516.64 438.205 529.955L279.08 689.08C270.08 698.08 260.08 698.08 251.08 690.08C198.08 642.97 179 578.5 179 495.5C179 321.159 303.542 217 512 217Z"/>
+      </svg>
+      <h1 class="en">Think in Branches, Not Linear Threads</h1>
+      <h1 class="zh">用分支画布思考，告别单线聊天</h1>
+      <p class="subtitle en">
+        BranchChat is a local-first AI conversation canvas built natively for iPad. Fork any message or passage, explore ideas side by side, map your Knowledge Graph, and keep full control of your API keys.
+      </p>
+      <p class="subtitle zh">
+        BranchChat 是一款为 iPad 原生打造的本地优先分支式 AI 对话画布。随时从任意回答或选文开出新分支，多线并排探索，用知识星图串联灵感，全程掌握自己的 API Key 与本地数据。
+      </p>
+      <div class="pill-row">
+        <span class="pill">iPadOS 16+</span>
+        <span class="pill"><span class="en">Local-First</span><span class="zh">本地优先</span></span>
+        <span class="pill"><span class="en">BYOK · 5 Official APIs</span><span class="zh">自带 Key · 5 家官方直连</span></span>
+        <span class="pill"><span class="en">Offline KaTeX</span><span class="zh">纯离线公式渲染</span></span>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="support.html"><span class="en">Get Support &amp; FAQ</span><span class="zh">查看使用说明与支持</span></a>
+        <a class="btn" href="privacy.html"><span class="en">Read Privacy Policy</span><span class="zh">阅读隐私政策</span></a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2 class="en">Infinite Branching Canvas</h2>
+        <h2 class="zh">无限分支对话画布</h2>
+        <p class="en">Fork from a full reply or a highlighted passage. Compare parallel paths side by side and jump back to exact source quotes anytime.</p>
+        <p class="zh">从整条回答或任意划选句子分叉出新对话，并排对比不同思路，随时一键回跳原文出处。</p>
+      </div>
+      <div class="card">
+        <h2 class="en">AI Knowledge Graph</h2>
+        <h2 class="zh">每组独立知识星图</h2>
+        <p class="en">Turn deep conversations into an interactive constellation of concepts, backlinks, and exact source citations.</p>
+        <p class="zh">把零散问答整理成可拖拽探索的知识星图，支持双链关联与原文闪烁定位。</p>
+      </div>
+      <div class="card">
+        <h2 class="en">Apple Pencil Notes &amp; Offline Math</h2>
+        <h2 class="zh">Apple Pencil 便签与离线公式</h2>
+        <p class="en">Sketch alongside chats with PencilKit floating notes, attach PDFs and images, and render LaTeX formulas offline with KaTeX.</p>
+        <p class="zh">支持悬浮便签随手写与双指调高、PDF 与图片文件卡片，以及内置 KaTeX 离线数学公式渲染。</p>
+      </div>
+      <div class="card">
+        <h2 class="en">Private by Architecture</h2>
+        <h2 class="zh">彻底本地化的隐私架构</h2>
+        <p class="en">No account signup, no ads, no analytics SDKs. Conversations stay on your iPad and API keys live exclusively in the iOS Keychain.</p>
+        <p class="zh">无需注册、无广告、无第三方统计 SDK。所有对话保存在本机，API Key 仅存入系统钥匙串。</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        © 2026 BranchChat ·
+        <a href="privacy.html"><span class="en">Privacy Policy</span><span class="zh">隐私政策</span></a> ·
+        <a href="support.html"><span class="en">Support</span><span class="zh">技术支持</span></a> ·
+        <a href="mailto:3229208173@qq.com">3229208173@qq.com</a>
+      </p>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      const saved = localStorage.getItem('bc-lang');
+      const initial = saved || (navigator.language && navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en');
+      document.body.setAttribute('data-lang', initial);
+      document.getElementById('langToggle').addEventListener('click', function () {
+        const next = document.body.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
+        document.body.setAttribute('data-lang', next);
+        localStorage.setItem('bc-lang', next);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — BranchChat</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Cdefs%3E%3ClinearGradient id='b' gradientUnits='userSpaceOnUse' x1='412' y1='0' x2='612' y2='1024'%3E%3Cstop stop-color='%2324A8FF'/%3E%3Cstop offset='.52' stop-color='%23087CFF'/%3E%3Cstop offset='1' stop-color='%23034DE2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1024' height='1024' rx='224' fill='url(%23b)'/%3E%3Cpath fill='%23FFF' d='M512 217c208.458 0 333 104.159 333 278.5S720.458 774 512 774c-12 0-22 0-34-1-24-2-33-1-55 14-44 30-96 56-146 62-33 3.96-53-17.159-29-41.159l234.045-234.046C495.36 560.48 513.419 553 532.25 553h81.483c17.121 32.18 57.087 44.388 89.267 27.267 32.18-17.121 44.388-57.087 27.267-89.267-17.121-32.18-57.087-44.388-89.267-27.267-11.6 6.172-21.095 15.666-27.267 27.267H539c-9.941 0-18-8.059-18-18v-43.733c32.18-17.121 44.388-57.087 27.267-89.267-17.121-32.18-57.087-44.388-89.267-27.267-32.18 17.121-44.388 57.087-27.267 89.267 6.172 11.6 15.666 21.095 27.267 27.267v50.483c0 18.83-7.48 36.89-20.795 50.205L279.08 689.08c-9 9-19 9-28 1-53-47.11-72-111.58-72-194.58C179 321.159 303.542 217 512 217Z'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #526072;
+      --border: rgba(15, 23, 42, 0.09);
+      --accent: #087cff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b101b;
+        --card: #121a2a;
+        --text: #eef3fb;
+        --muted: #98a6bd;
+        --border: rgba(226, 232, 240, 0.12);
+        --accent: #3da0ff;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 32px 20px 64px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; margin-bottom: 28px; flex-wrap: wrap;
+    }
+    .brand { font-size: 18px; font-weight: 700; text-decoration: none; color: inherit; }
+    nav { display: flex; align-items: center; gap: 16px; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
+    nav a:hover, nav a.active { color: var(--accent); }
+    .lang-btn {
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      border-radius: 999px; padding: 6px 12px; font-size: 13px; cursor: pointer; font-weight: 500;
+    }
+    article {
+      background: var(--card); border: 1px solid var(--border); border-radius: 22px;
+      padding: 36px 32px;
+    }
+    h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: -0.02em; }
+    .meta { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+    h2 { margin: 28px 0 10px; font-size: 18px; }
+    p, li { font-size: 15px; color: var(--text); }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    a { color: var(--accent); }
+    .box {
+      border-left: 3px solid var(--accent); padding: 12px 16px;
+      background: rgba(8, 124, 255, 0.06); border-radius: 0 10px 10px 0; margin: 16px 0;
+    }
+    footer { text-align: center; font-size: 13px; color: var(--muted); margin-top: 28px; }
+    [data-lang="zh"] .en, [data-lang="en"] .zh { display: none; }
+  </style>
+</head>
+<body data-lang="en">
+  <div class="wrap">
+    <header>
+      <a class="brand" href="index.html">BranchChat</a>
+      <nav>
+        <a href="index.html"><span class="en">Home</span><span class="zh">首页</span></a>
+        <a class="active" href="privacy.html"><span class="en">Privacy Policy</span><span class="zh">隐私政策</span></a>
+        <a href="support.html"><span class="en">Support</span><span class="zh">技术支持</span></a>
+        <button class="lang-btn" id="langToggle" type="button">中文 / EN</button>
+      </nav>
+    </header>
+
+    <article class="en">
+      <h1>Privacy Policy</h1>
+      <div class="meta">Effective Date: December 13, 2026 · App: BranchChat (iPadOS)</div>
+
+      <div class="box">
+        <strong>Summary:</strong> BranchChat is a local-first iPad application. The developer does not operate user servers, does not require account registration, does not collect or sell personal data, and does not include advertising or third-party analytics/tracking SDKs.
+      </div>
+
+      <h2>1. Data Stored Locally on Your iPad</h2>
+      <p>All workspace content you create in BranchChat is stored exclusively on your device inside the app's local container:</p>
+      <ul>
+        <li>Conversation groups, branching chat history, bookmarks, highlights, and reading positions;</li>
+        <li>Floating handwritten/typed notes (PencilKit drawings and text);</li>
+        <li>Attached PDFs, images, and local Knowledge Graph nodes/links;</li>
+        <li>App preferences (such as global persona prompts and display plugin toggles).</li>
+      </ul>
+      <p>You can export any conversation group as a local ZIP backup file or delete it permanently at any time inside the app.</p>
+
+      <h2>2. API Keys &amp; Credentials (Bring Your Own Key)</h2>
+      <p>BranchChat uses a Bring-Your-Own-Key (BYOK) model. Any API key you enter is stored solely in the iPadOS system Keychain on your current device (with <em>When Unlocked, This Device Only</em> protection and iCloud Keychain synchronization disabled). Your API keys are never transmitted to the developer.</p>
+
+      <h2>3. Direct Transfers to Third-Party AI Providers</h2>
+      <p>BranchChat does not send conversation data to any AI service automatically in the background without your explicit configuration and consent:</p>
+      <ul>
+        <li>Before sending to a provider for the first time, BranchChat presents an explicit transfer review and requires your approval.</li>
+        <li>When you choose to send a message, generate a Knowledge Graph, or attach files/images, the selected content and relevant conversation context are sent <strong>directly from your iPad via HTTPS/TLS</strong> to the official API endpoint of the provider you selected (OpenAI, DeepSeek, Kimi, Zhipu GLM, or Qwen).</li>
+        <li>If you explicitly opt in to the optional <strong>Draft Prediction</strong> feature for a specific account, your current draft, explicit quotes, and the most recent completed turn are sent directly to that selected provider to generate typing suggestions.</li>
+        <li>Requests sent to third-party AI providers are governed by the respective provider's privacy policy and terms of service.</li>
+      </ul>
+
+      <h2>4. Device Permissions</h2>
+      <ul>
+        <li><strong>Camera (optional):</strong> Requested only if you choose to take a photo to attach to a conversation.</li>
+        <li><strong>Photos &amp; Files (optional):</strong> Accessed only via the system picker for the specific images or files you explicitly select.</li>
+      </ul>
+
+      <h2>5. Tracking, Analytics &amp; Advertising</h2>
+      <p>BranchChat does not track you across apps or websites (<code>NSPrivacyTracking = false</code>), does not use third-party telemetry, crash-reporting, or advertising SDKs, and does not share data with data brokers.</p>
+
+      <h2>6. Children's Privacy</h2>
+      <p>BranchChat does not knowingly collect personal information from anyone, including children under 13 (or the applicable age of digital consent in your jurisdiction).</p>
+
+      <h2>7. Changes to This Policy</h2>
+      <p>If our privacy practices change in a future release, we will update this page and revise the effective date above.</p>
+
+      <h2>8. Contact Us</h2>
+      <p>If you have any questions about this Privacy Policy or how BranchChat handles data, please contact us at <a href="mailto:3229208173@qq.com">3229208173@qq.com</a>.</p>
+    </article>
+
+    <article class="zh">
+      <h1>隐私政策</h1>
+      <div class="meta">生效日期：2026 年 12 月 13 日 · 适用应用：BranchChat（iPadOS）</div>
+
+      <div class="box">
+        <strong>核心说明：</strong>BranchChat 是一款本地优先的 iPad 应用。开发者不运营用户服务器，不需要注册账号，不收集或出售任何个人数据，也不包含任何广告、统计或第三方追踪 SDK。
+      </div>
+
+      <h2>1. 仅保存在本机的数据</h2>
+      <p>你在 BranchChat 中创建和导入的所有内容均保存在这台 iPad 的本地沙盒中：</p>
+      <ul>
+        <li>对话组、分支聊天记录、书签、划线高亮与阅读位置；</li>
+        <li>组内悬浮便签（文字与 Apple Pencil 手写笔迹）；</li>
+        <li>添加到对话或画布的 PDF、图片附件及知识星图数据；</li>
+        <li>本机偏好设置（如全局人格提示词与展示插件开关）。</li>
+      </ul>
+      <p>你可以随时在应用内将任意对话组导出为本地 ZIP 备份文件，或将其从本机永久删除。</p>
+
+      <h2>2. API Key 与凭据安全（自带 Key 模式）</h2>
+      <p>BranchChat 采用自带官方 API Key（BYOK）模式。你填写的 API Key 仅保存在当前 iPad 的系统钥匙串（Keychain）中，设置为「仅设备解锁时可用、仅限本机、关闭跨设备同步」，绝不会上传给开发者。</p>
+
+      <h2>3. 直连第三方官方模型服务商</h2>
+      <p>未经你的配置与明确同意，BranchChat 不会向任何模型服务商发送你的对话内容：</p>
+      <ul>
+        <li>首次向某家服务商发送内容前，应用会展示明确的数据传输审阅页，需经你同意后才会发出请求；</li>
+        <li>当你主动发送消息、整理知识星图或附带图片/文件时，当前所选内容及相关上下文会<strong>由你的 iPad 通过 HTTPS/TLS 直连</strong>至你所选的官方接口（OpenAI、DeepSeek、Kimi、智谱 GLM 或通义千问 Qwen）；</li>
+        <li>若你主动为某个账号开启可选的「猜你想说」功能，当前输入框草稿、明确引用的文字和最近一轮已完成问答会直发给该服务商，用于生成输入建议；</li>
+        <li>发往第三方模型服务商的请求受对应服务商的隐私政策与服务条款约束。</li>
+      </ul>
+
+      <h2>4. 系统权限说明</h2>
+      <ul>
+        <li><strong>相机（可选）：</strong>仅在你主动点击拍照并添加到对话时请求使用；</li>
+        <li><strong>照片与文件（可选）：</strong>通过系统选择器仅读取你明确勾选的单张图片或文件。</li>
+      </ul>
+
+      <h2>5. 追踪、统计与广告</h2>
+      <p>BranchChat 不进行任何跨应用或跨网站追踪（<code>NSPrivacyTracking = false</code>），不接入第三方统计、广告或崩溃上报 SDK，也不会向任何第三方出售或共享用户数据。</p>
+
+      <h2>6. 未成年人隐私</h2>
+      <p>BranchChat 不主动收集任何用户（包括未成年人）的个人信息。</p>
+
+      <h2>7. 政策更新</h2>
+      <p>若未来版本涉及数据与隐私机制变更，我们将同步更新本页面并注明最新生效日期。</p>
+
+      <h2>8. 联系我们</h2>
+      <p>如对本隐私政策有任何疑问，请发送邮件至：<a href="mailto:3229208173@qq.com">3229208173@qq.com</a>。</p>
+    </article>
+
+    <footer>
+      <p>© 2026 BranchChat · <a href="index.html"><span class="en">Home</span><span class="zh">首页</span></a> · <a href="support.html"><span class="en">Support</span><span class="zh">技术支持</span></a></p>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      const saved = localStorage.getItem('bc-lang');
+      const initial = saved || (navigator.language && navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en');
+      document.body.setAttribute('data-lang', initial);
+      document.getElementById('langToggle').addEventListener('click', function () {
+        const next = document.body.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
+        document.body.setAttribute('data-lang', next);
+        localStorage.setItem('bc-lang', next);
+      });
+    })();
+  </script>
+</body>
+</html>

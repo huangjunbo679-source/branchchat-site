@@ -80,7 +80,7 @@
 
     <article class="en">
       <h1>Privacy Policy</h1>
-      <div class="meta">Effective Date: December 13, 2026 · App: BranchChat (iPadOS)</div>
+      <div class="meta">Effective Date: December 28, 2026 · App: BranchChat (iPadOS)</div>
 
       <div class="box">
         <strong>Summary:</strong> BranchChat is a local-first iPad application. The developer does not operate user servers, does not require account registration, does not collect or sell personal data, and does not include advertising or third-party analytics/tracking SDKs.
@@ -94,24 +94,26 @@
         <li>Attached PDFs, images, and local Knowledge Graph nodes/links;</li>
         <li>App preferences (such as global persona prompts and display plugin toggles).</li>
       </ul>
-      <p>You can export any conversation group as a local ZIP backup file or delete it permanently at any time inside the app.</p>
+      <p>You can export any conversation group as a local ZIP backup file, export any branch or Knowledge Graph as Markdown, or delete data permanently at any time inside the app.</p>
 
       <h2>2. API Keys &amp; Credentials (Bring Your Own Key)</h2>
       <p>BranchChat uses a Bring-Your-Own-Key (BYOK) model. Any API key you enter is stored solely in the iPadOS system Keychain on your current device (with <em>When Unlocked, This Device Only</em> protection and iCloud Keychain synchronization disabled). Your API keys are never transmitted to the developer.</p>
 
-      <h2>3. Direct Transfers to Third-Party AI Providers</h2>
+      <h2>3. Direct Transfers to Third-Party or Custom AI Endpoints</h2>
       <p>BranchChat does not send conversation data to any AI service automatically in the background without your explicit configuration and consent:</p>
       <ul>
-        <li>Before sending to a provider for the first time, BranchChat presents an explicit transfer review and requires your approval.</li>
-        <li>When you choose to send a message, generate a Knowledge Graph, or attach files/images, the selected content and relevant conversation context are sent <strong>directly from your iPad via HTTPS/TLS</strong> to the official API endpoint of the provider you selected (OpenAI, DeepSeek, Kimi, Zhipu GLM, or Qwen).</li>
-        <li>If you explicitly opt in to the optional <strong>Draft Prediction</strong> feature for a specific account, your current draft, explicit quotes, and the most recent completed turn are sent directly to that selected provider to generate typing suggestions.</li>
-        <li>Requests sent to third-party AI providers are governed by the respective provider's privacy policy and terms of service.</li>
+        <li>Before sending conversation data to a provider or custom server origin for the first time, BranchChat presents an explicit transfer review showing the destination and requires your approval.</li>
+        <li>When you choose to send a message, generate a Knowledge Graph, or attach files/images, the selected content and relevant conversation context are sent <strong>directly from your iPad</strong> to the official API endpoint you selected (OpenAI, DeepSeek, Kimi, Zhipu GLM, Qwen, Anthropic Claude, or Google Gemini) or to a <strong>Custom OpenAI-Compatible</strong> server you explicitly configured (such as OpenRouter, Groq, or a local/LAN server like Ollama).</li>
+        <li>All official and remote endpoints require <strong>HTTPS/TLS</strong>. Unencrypted <strong>HTTP</strong> is permitted solely for local/private LAN addresses you explicitly enter (such as <code>localhost</code>, <code>.local</code>, or private LAN IP ranges); please note that HTTP traffic is unencrypted and may be visible to others on your local network.</li>
+        <li>If you explicitly opt in to the optional <strong>Draft Prediction</strong> feature for a specific account, your current draft, explicit quotes, and the most recent completed turn are sent directly to that selected endpoint to generate typing suggestions.</li>
+        <li>Requests sent to third-party or self-hosted AI services are governed by the respective provider's or server operator's privacy policy and terms of service.</li>
       </ul>
 
       <h2>4. Device Permissions</h2>
       <ul>
         <li><strong>Camera (optional):</strong> Requested only if you choose to take a photo to attach to a conversation.</li>
         <li><strong>Photos &amp; Files (optional):</strong> Accessed only via the system picker for the specific images or files you explicitly select.</li>
+        <li><strong>Local Network (optional):</strong> Requested only if you explicitly configure a local/LAN OpenAI-compatible server to list models or send conversation data you approve.</li>
       </ul>
 
       <h2>5. Tracking, Analytics &amp; Advertising</h2>
@@ -129,7 +131,7 @@
 
     <article class="zh">
       <h1>隐私政策</h1>
-      <div class="meta">生效日期：2026 年 12 月 13 日 · 适用应用：BranchChat（iPadOS）</div>
+      <div class="meta">生效日期：2026 年 12 月 28 日 · 适用应用：BranchChat（iPadOS）</div>
 
       <div class="box">
         <strong>核心说明：</strong>BranchChat 是一款本地优先的 iPad 应用。开发者不运营用户服务器，不需要注册账号，不收集或出售任何个人数据，也不包含任何广告、统计或第三方追踪 SDK。
@@ -143,24 +145,26 @@
         <li>添加到对话或画布的 PDF、图片附件及知识星图数据；</li>
         <li>本机偏好设置（如全局人格提示词与展示插件开关）。</li>
       </ul>
-      <p>你可以随时在应用内将任意对话组导出为本地 ZIP 备份文件，或将其从本机永久删除。</p>
+      <p>你可以随时在应用内将任意对话组导出为本地 ZIP 备份文件、将单条分支或知识星图一键导出为 Markdown，或将其从本机永久删除。</p>
 
       <h2>2. API Key 与凭据安全（自带 Key 模式）</h2>
       <p>BranchChat 采用自带官方 API Key（BYOK）模式。你填写的 API Key 仅保存在当前 iPad 的系统钥匙串（Keychain）中，设置为「仅设备解锁时可用、仅限本机、关闭跨设备同步」，绝不会上传给开发者。</p>
 
-      <h2>3. 直连第三方官方模型服务商</h2>
-      <p>未经你的配置与明确同意，BranchChat 不会向任何模型服务商发送你的对话内容：</p>
+      <h2>3. 直连第三方官方或自定义模型服务</h2>
+      <p>未经你的配置与明确同意，BranchChat 不会向任何模型服务发送你的对话内容：</p>
       <ul>
-        <li>首次向某家服务商发送内容前，应用会展示明确的数据传输审阅页，需经你同意后才会发出请求；</li>
-        <li>当你主动发送消息、整理知识星图或附带图片/文件时，当前所选内容及相关上下文会<strong>由你的 iPad 通过 HTTPS/TLS 直连</strong>至你所选的官方接口（OpenAI、DeepSeek、Kimi、智谱 GLM 或通义千问 Qwen）；</li>
-        <li>若你主动为某个账号开启可选的「猜你想说」功能，当前输入框草稿、明确引用的文字和最近一轮已完成问答会直发给该服务商，用于生成输入建议；</li>
-        <li>发往第三方模型服务商的请求受对应服务商的隐私政策与服务条款约束。</li>
+        <li>首次向某家官方服务商或某个自定义服务器地址发送对话前，应用会展示明确的数据传输审阅页并标明真实目标地址，需经你同意后才会发出请求；</li>
+        <li>当你主动发送消息、整理知识星图或附带图片/文件时，当前所选内容及相关上下文会<strong>由你的 iPad 直连</strong>至你所选的官方接口（OpenAI、DeepSeek、Kimi、智谱 GLM、通义千问 Qwen、Claude 或 Gemini）或你手动填写的<strong>自定义 OpenAI 兼容服务器</strong>（如 OpenRouter、Groq 或局域网 Ollama）；</li>
+        <li>所有官方及公网远程接口强制使用 <strong>HTTPS/TLS</strong> 加密传输；仅当你主动配置本机或局域网私网地址（如 <code>localhost</code>、<code>.local</code> 或局域网私网 IP）时才允许使用明文 <strong>HTTP</strong>，请注意局域网 HTTP 流量不加密，可能被同一网络中的其他设备查看；</li>
+        <li>若你主动为某个账号开启可选的「猜你想说」功能，当前输入框草稿、明确引用的文字和最近一轮已完成问答会直发给该目标服务，用于生成输入建议；</li>
+        <li>发往第三方或自建模型服务的请求受对应服务商或服务器运营方的隐私政策与服务条款约束。</li>
       </ul>
 
       <h2>4. 系统权限说明</h2>
       <ul>
         <li><strong>相机（可选）：</strong>仅在你主动点击拍照并添加到对话时请求使用；</li>
-        <li><strong>照片与文件（可选）：</strong>通过系统选择器仅读取你明确勾选的单张图片或文件。</li>
+        <li><strong>照片与文件（可选）：</strong>通过系统选择器仅读取你明确勾选的单张图片或文件；</li>
+        <li><strong>局域网（可选）：</strong>仅在你主动配置并连接局域网内的自定义模型服务（读取模型列表或发送经你确认的对话）时请求使用。</li>
       </ul>
 
       <h2>5. 追踪、统计与广告</h2>
